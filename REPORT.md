@@ -30,6 +30,12 @@ found.
 
 **Endpoint:** `POST /login`
 
+**CVSS vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`
+
+**Scoring note:** The proof of concept shows the login bypass. High integrity and
+availability impact are a reasonable worst case for logging in as any user,
+including admin. This lab has no write features, so they were not demonstrated.
+
 **Description:** The `username`/`password` fields are concatenated directly into
 a SQL query, so input can alter the query logic.
 
@@ -57,6 +63,8 @@ Also hash passwords (bcrypt/argon2) instead of storing plaintext.
 
 **Endpoint:** `GET /profile/<id>`
 
+**CVSS vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N`
+
 **Description:** Any user id can be requested with no authentication or
 ownership check, and the response includes the SSN.
 
@@ -78,6 +86,8 @@ SSN in API responses.
 ## 3. Reflected XSS (Medium, CVSS 6.1)
 
 **Endpoint:** `GET /search?q=`
+
+**CVSS vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N`
 
 **Description:** The `q` parameter is echoed into the HTML response without
 output encoding.
