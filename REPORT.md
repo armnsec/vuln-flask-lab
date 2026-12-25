@@ -10,7 +10,8 @@
 
 ## Executive summary
 
-Four vulnerabilities were identified, two of them **High** severity. An
+Four vulnerabilities were identified: one **Critical**, one **High**, one
+Medium and one Low. An
 unauthenticated attacker can bypass login via SQL injection and read every
 user's sensitive data (including SSNs) through an insecure direct object
 reference. Reflected XSS and a verbose-error/debug misconfiguration were also
@@ -18,14 +19,14 @@ found.
 
 | # | Finding | Severity | CVSS 3.1 | OWASP |
 |---|---------|----------|----------|-------|
-| 1 | SQL Injection (authentication bypass) | High | 9.8 | A03 Injection |
+| 1 | SQL Injection (authentication bypass) | Critical | 9.8 | A03 Injection |
 | 2 | IDOR / BOLA — sensitive data exposure | High | 7.5 | A01 Broken Access Control |
 | 3 | Reflected Cross-Site Scripting (XSS) | Medium | 6.1 | A03 Injection |
 | 4 | Security misconfiguration (debug + verbose errors) | Low | 3.7 | A05 Security Misconfiguration |
 
 ---
 
-## 1. SQL Injection — authentication bypass (High, CVSS 9.8)
+## 1. SQL Injection — authentication bypass (Critical, CVSS 9.8)
 
 **Endpoint:** `POST /login`
 

@@ -15,7 +15,7 @@ exploits, score them (CVSS), and report them with remediation.
 
 | Finding | OWASP | Severity |
 |---------|-------|----------|
-| SQL Injection (auth bypass) | A03 Injection | High |
+| SQL Injection (auth bypass) | A03 Injection | Critical |
 | IDOR / BOLA (PII exposure) | A01 Broken Access Control | High |
 | Reflected XSS | A03 Injection | Medium |
 | Debug mode / verbose errors | A05 Security Misconfiguration | Low |
