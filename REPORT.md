@@ -10,8 +10,8 @@
 
 ## Executive summary
 
-Four vulnerabilities were identified: one **Critical**, one **High**, one
-Medium and one Low. An
+Four vulnerabilities were identified: one **Critical**, one **High** and
+two Medium. An
 unauthenticated attacker can bypass login via SQL injection and read every
 user's sensitive data (including SSNs) through an insecure direct object
 reference. Reflected XSS and a verbose-error/debug misconfiguration were also
@@ -22,7 +22,7 @@ found.
 | 1 | SQL Injection (authentication bypass) | Critical | 9.8 | A03 Injection |
 | 2 | IDOR / BOLA — sensitive data exposure | High | 7.5 | A01 Broken Access Control |
 | 3 | Reflected Cross-Site Scripting (XSS) | Medium | 6.1 | A03 Injection |
-| 4 | Security misconfiguration (debug + verbose errors) | Low | 3.7 | A05 Security Misconfiguration |
+| 4 | Security misconfiguration (debug + verbose errors) | Medium | 5.3 | A05 Security Misconfiguration |
 
 ---
 
@@ -102,10 +102,13 @@ set a `Content-Security-Policy` header.
 
 ---
 
-## 4. Security misconfiguration — debug mode / verbose errors (Low, CVSS 3.7)
+## 4. Security misconfiguration — debug mode / verbose errors (Medium, CVSS 5.3)
+
+**CVSS vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N`
 
 **Description:** The app runs with `debug=True`, exposing the Werkzeug
-interactive debugger and stack traces on errors.
+interactive debugger and stack traces on errors. A single `'` as the login
+username is enough to return a full traceback.
 
 **Impact:** Information disclosure (paths, library versions, code) that aids
 further attacks; the debugger can allow remote code execution if the PIN is

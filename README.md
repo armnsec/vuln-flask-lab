@@ -18,7 +18,7 @@ exploits, score them (CVSS), and report them with remediation.
 | SQL Injection (auth bypass) | A03 Injection | Critical |
 | IDOR / BOLA (PII exposure) | A01 Broken Access Control | High |
 | Reflected XSS | A03 Injection | Medium |
-| Debug mode / verbose errors | A05 Security Misconfiguration | Low |
+| Debug mode / verbose errors | A05 Security Misconfiguration | Medium |
 
 Each vulnerable line in `app.py` is marked `# VULN:` with the secure fix beside it.
 
