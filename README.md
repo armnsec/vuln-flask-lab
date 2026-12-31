@@ -25,7 +25,7 @@ Each vulnerable line in `app.py` is marked `# VULN:` with the secure fix beside 
 ## Run it
 
 ```bash
-pip install flask requests
+pip install -r requirements.txt
 python app.py                 # starts http://127.0.0.1:5000
 
 # in another terminal:
